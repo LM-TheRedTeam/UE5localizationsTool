@@ -1,1 +1,88 @@
 # UE5localizationsTool
+
+**Công cụ Việt hóa game Unreal Engine 4 và 5 trên Windows, phát triển bởi LM.**
+
+UE5localizationsTool giúp bạn tìm vị trí tài nguyên bản địa hóa, chỉnh sửa văn bản, trao đổi bản dịch qua TXT hoặc Excel và đóng gói patch IoStore cho các asset được hỗ trợ.
+
+## Tải và chạy
+
+Tải `UE5localizationsTool.exe` trong mục **Assets** rồi mở trực tiếp trên Windows 10 hoặc 11 x64. Bản phát hành hiện tại là **3.9.1**.
+
+## Tính năng
+
+| Tính năng | Phạm vi hỗ trợ |
+| --- | --- |
+| **Biên tập LocRes** | Đọc và lưu `.locres` v0–v3, giữ Namespace, Key, Hash và thứ tự văn bản. |
+| **Bảng chỉnh sửa** | Bốn cột **Key**, **Speaker**, **Text**, **Hash**. Hỗ trợ kéo thả, tự xuống dòng, tìm kiếm, thay thế, hoàn tác, làm lại và đánh dấu dòng đã sửa. |
+| **Xuất và nhập bản dịch** | TXT **No names**, TXT **With names** và Excel `.xlsx`. Xử lý một tệp hoặc quét cả thư mục con đối với các định dạng hỗ trợ. |
+| **Asset Unreal** | Mở OEIText của *Avowed* và LocalizationDB của *S.T.A.L.K.E.R. 2* trong bảng chính. Đọc các `.uasset` và `.umap` tương thích qua bộ đọc asset, có tùy chọn **Method 2**. |
+| **Dò vị trí Text** | Quét thư mục game để tìm LocRes, LocMeta và một số asset text trong PAK hoặc IoStore. Hiển thị đường dẫn nội bộ và tên gói chứa tài nguyên, bỏ qua cây `Engine/`. |
+| **SpeakerMap** | Tạo, lưu và nhập SpeakerMap JSON cho LocRes. Dùng metadata của game khi có và đánh dấu các gợi ý cần kiểm tra. |
+| **Texture và IoStore** | Thay texture tương thích bằng PNG. Tạo ZIP patch IoStore cho asset text hoặc texture được hỗ trợ. |
+| **Giao diện** | Chế độ **Sáng/Tối**, hộp thoại tệp Windows và ghi nhớ các cột đã chọn. Cột **Hash** mặc định ẩn. |
+
+## Bắt đầu dịch
+
+1. **Mở tệp.** Kéo tệp vào cửa sổ hoặc bấm **Ctrl+O**. Giữ các tệp đi kèm như `.uexp` hoặc `.ubulk` cạnh asset. Với LocalizationDB, mở một trong hai tệp rồi chọn ngôn ngữ cần dịch.
+2. **Sửa hoặc xuất.** Bấm đúp vào ô **Text** để sửa. **Enter** xác nhận, **Shift+Enter** xuống dòng và **Esc** hủy. Để dịch bên ngoài tool, chọn **Tools → Xuất toàn bộ Text**.
+3. **Nhập bản dịch.** Mở đúng tệp nguồn rồi bấm **Ctrl+I** hoặc kéo TXT/Excel vào bảng. Kiểm tra nội dung đã nhập trước khi lưu.
+4. **Lưu kết quả.** Bấm **Ctrl+S**. Với LocRes, tên gợi ý có dạng `Game_New.locres`. Nếu chọn ghi đè tệp đang mở, tool tạo một bản `.bak` ở lần đầu và giữ bản sao đó cho các lần sau.
+
+Sau khi xuất, nhập hoặc lưu, nút **Mở thư mục** trong thông báo dẫn tới vị trí của tệp liên quan.
+
+### Quy tắc khi dịch TXT hoặc Excel
+
+| Định dạng | Cách sửa |
+| --- | --- |
+| **No names TXT** | Giữ nguyên số dòng, thứ tự và các dòng trống. |
+| **With names TXT** | Với LocRes, mỗi mục có dạng `Key=Text`. Chỉ sửa phần sau dấu `=` đầu tiên. Nếu Key trùng, giữ nguyên thứ tự. Với asset có tiêu đề hoặc marker riêng, giữ các dòng đó. |
+| **Excel** | Điền cột **Bản dịch**, giữ nguyên Key, nội dung gốc và các sheet đi kèm. Ô dịch để trống sẽ giữ văn bản gốc. Muốn đặt nội dung thành chuỗi rỗng, dùng TXT hoặc sửa trực tiếp. |
+
+Trong TXT và Excel do tool xuất, `<lf>` biểu thị LF và `<cf>` biểu thị CRLF. Giữ nguyên biến, thẻ định dạng và các cặp marker chú giải như `[[tip:1]]` và `[[/tip:1]]`.
+
+### Dịch cả thư mục
+
+Chọn **Tools → Xuất Text từ thư mục…** rồi chọn thư mục nguồn và xuất `TextAll.txt` hoặc `TextAll.xlsx`. Khi dịch xong, dùng **Tools → Nhập Text vào thư mục…** và chọn lại thư mục gốc. Sau khi xác nhận, bản dịch dùng tên thư mục ban đầu, còn thư mục gốc được giữ dưới hậu tố `_Backup`. Giữ các marker `[FILE]` khi dịch TXT.
+
+### Dò tài nguyên và tìm Speaker
+
+- **Dò Text** — Chọn **Tools → Quét Text trong thư mục game…** rồi chọn thư mục cài game. Dùng kết quả để xác định gói và đường dẫn nội bộ của tài nguyên cần trích xuất.
+- **Tạo SpeakerMap** — Mở LocRes, chọn **Tools → Tạo SpeakerMap JSON (Tự Động)…**, rồi chọn thư mục Paks hoặc thư mục JSON asset đã xuất. Nếu được yêu cầu, nhập AES Key và chọn USMAP đúng bản game. Với một số game, tool có thể tạo USMAP từ EXE. Bộ đọc Speaker từ asset có thể cần **.NET 10 Runtime x64**.
+- **Đọc kết quả** — Tên có hậu tố **`(Recheck)`** là gợi ý cần kiểm tra. Những mục thiếu dữ liệu xác minh hoặc có mâu thuẫn có thể để trống. Dùng **Tools → Nhập SpeakerMap JSON…** để áp dụng bảng Speaker đã lưu.
+
+### Method 2 và đóng gói IoStore
+
+**Method 2** là tùy chọn đọc cho một số `.uasset` và `.umap` kiểu cũ. Bật **Tools → Dùng Method 2** trước khi mở asset. Xuất và nhập lại TXT hoặc Excel bằng cùng chế độ đọc trong cửa sổ asset.
+
+**Đóng gói IoStore** xuất hiện khi lưu asset text tương thích bằng **Ctrl+S** hoặc trong **Tools → Tạo Uasset từ PNG** với texture tương thích. Chọn thư mục `Paks` có `.utoc` và `.ucas` của đúng bản game đã trích asset. Kết quả là một ZIP chứa `.pak`, `.utoc` và `.ucas`. Với asset từ PAK thường hoặc khi chỉ có tệp trích rời, dùng **Xuất asset**.
+
+## Một số game đã kiểm thử
+
+| Game | Đã kiểm thử |
+| --- | --- |
+| **The Blood of Dawnwalker** | SpeakerMap từ tài nguyên hội thoại và xuất, nhập, lưu LocRes. |
+| **Acts of Blood Demo** | Dò tài nguyên PAK, xác minh Speaker và xử lý một số asset qua Method 2. |
+| **Quarantine Zone: The Last Check** | LocRes, SpeakerMap và tạo patch IoStore cho texture tương thích. |
+| **Avowed** | Chỉnh sửa OEIText, xuất nhập TXT/Excel và tạo patch IoStore cho BaseGame và D11. Đã đọc lại gói patch để xác minh dữ liệu. |
+| **S.T.A.L.K.E.R. 2** | Đọc và lưu cặp LocalizationDB, xuất nhập theo ngôn ngữ và cập nhật offset. Đã kiểm tra trên tệp trích xuất. |
+| **Sifu** | Đọc, xuất và nhập một số asset text qua Method 2. |
+
+Khả năng mở asset, tìm Speaker hoặc tạo patch phụ thuộc vào cấu trúc tài nguyên và phiên bản cụ thể của game.
+
+## Phím tắt
+
+| Phím | Thao tác |
+| --- | --- |
+| `Ctrl+O` / `Ctrl+S` | Mở / Lưu |
+| `Ctrl+I` | Nhập TXT hoặc Excel |
+| `Ctrl+E` / `Ctrl+R` | Xuất No names TXT / With names TXT |
+| `Ctrl+Shift+E` | Xuất Excel |
+| `Ctrl+F` / `Ctrl+H` | Tìm kiếm / Thay thế |
+| `Ctrl+Z` / `Ctrl+Y` | Hoàn tác / Làm lại |
+| `F2` / `Enter` / `Shift+Enter` | Sửa ô / Xác nhận / Xuống dòng |
+
+## Cập nhật và hỗ trợ
+
+Tool tự kiểm tra bản mới trên GitHub khi mở. Bạn cũng có thể vào **Help → Kiểm tra cập nhật…**. Khi bấm **Tải bản mới**, bản EXE hiển thị tiến trình, xác minh tệp tải về, thay EXE và mở lại tool. [Lịch sử phát hành](https://github.com/LM-TheRedTeam/UE5localizationsTool/releases)
+
+Đọc thêm trong **Help → Hướng dẫn sử dụng**. Để báo lỗi, bấm **Báo lỗi** cạnh tên **LM** trên thanh trạng thái. Khi nhắn tin, ghi kèm phiên bản tool, tên game, loại tệp và nội dung lỗi để dễ kiểm tra. [Liên hệ LM trên Discord](https://discord.com/users/549126607202418708)
