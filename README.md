@@ -1,12 +1,16 @@
 # UE5localizationsTool
 
+[Tiếng Việt](#tiếng-việt) · [English](#english)
+
+## Tiếng Việt
+
 **Công cụ Việt hóa game Unreal Engine 4 và 5 trên Windows, phát triển bởi LM.**
 
 UE5localizationsTool giúp bạn tìm vị trí tài nguyên bản địa hóa, chỉnh sửa văn bản, trao đổi bản dịch qua TXT hoặc Excel và đóng gói patch IoStore cho các asset được hỗ trợ.
 
 ## Tải và chạy
 
-Tải `UE5localizationsTool.exe` trong mục **Assets** rồi mở trực tiếp trên Windows 10 hoặc 11 x64. Bản phát hành hiện tại là **3.9.4**. [Tải bản mới nhất](https://github.com/LM-TheRedTeam/UE5localizationsTool/releases/latest)
+Tải `UE5localizationsTool.exe` trong mục **Assets** rồi mở trực tiếp trên Windows 10 hoặc 11 x64. Bản phát hành hiện tại là **3.10.4**. [Tải bản mới nhất](https://github.com/LM-TheRedTeam/UE5localizationsTool/releases/latest)
 
 ## Tính năng
 
@@ -24,7 +28,7 @@ Tải `UE5localizationsTool.exe` trong mục **Assets** rồi mở trực tiếp
 ## Bắt đầu dịch
 
 1. **Mở tệp.** Kéo tệp có sẵn vào cửa sổ hoặc bấm **Ctrl+O**. Nếu chưa có LocRes, dùng **File → Quét Text**. Giữ các tệp đi kèm như `.uexp` hoặc `.ubulk` cạnh asset. Với LocalizationDB, mở một trong hai tệp rồi chọn ngôn ngữ cần dịch.
-2. **Sửa hoặc xuất.** Bấm đúp vào ô **Text** để sửa. **Enter** xác nhận, **Shift+Enter** xuống dòng và **Esc** hủy. Để dịch bên ngoài tool, chọn **Tools → Xuất toàn bộ Text**.
+2. **Sửa hoặc xuất.** Bấm đúp vào ô **Text** để sửa. **Enter** xác nhận, **Shift+Enter** xuống dòng và **Esc** hủy. Để dịch bên ngoài tool, chọn **Tools → Xuất Text**.
 3. **Nhập bản dịch.** Mở đúng tệp nguồn rồi bấm **Ctrl+I** hoặc kéo TXT/Excel vào bảng. Kiểm tra nội dung đã nhập trước khi lưu.
 4. **Lưu kết quả.** Bấm **Ctrl+S**. Với LocRes, tên gợi ý có dạng `Game_New.locres`. Nếu chọn ghi đè tệp đang mở, tool tạo một bản `.bak` ở lần đầu và giữ bản sao đó cho các lần sau.
 
@@ -47,9 +51,13 @@ Chọn **Tools → Xuất Text từ thư mục…** rồi chọn thư mục ngu�
 ### Quét game và trích xuất LocRes
 
 1. Vào **File → Quét Text**. Trong cửa sổ **Quét Text từ folder Pak**, chọn thư mục cài game hoặc thư mục `Paks`.
-2. Nếu có cảnh báo thiếu key, bấm **Nhập AES Key và quét lại**. Dùng key của đúng bản game đang cài.
+2. Khi tool gặp gói cần AES Key trong lúc quét, nhập key của đúng bản game đang cài rồi tiếp tục. Bạn có thể bỏ qua gói đó.
 3. Lọc theo ngôn ngữ hoặc đường dẫn. Với *Dead Island 2*, gõ `Game/en/Game.locres` rồi chọn dòng có ngôn ngữ `en`.
 4. Bấm **Trích xuất LocRes** và chọn thư mục xuất. Nếu chọn `Exports`, ví dụ trên được lưu tại `Exports/DeadIsland/Content/Localization/Game/en/Game.locres`. Tool giữ cây thư mục như FModel và tự mở tệp vừa trích để dịch.
+
+### Tìm nội dung cả ngoài LocRes
+
+Vào **Tools → Tìm Text**, nhập từ hoặc cụm từ và chọn thư mục game hoặc `Paks`. Kết quả chỉ rõ đường dẫn, gói chứa và vị trí khớp trong LocRes, asset text tương thích hoặc tệp XML, JSON, CSV, TSV, TXT, SRT và VTT. Chọn **Trích xuất tệp** để lấy tệp theo đúng cây thư mục trong gói.
 
 ### Tìm Speaker
 
@@ -88,8 +96,54 @@ Khả năng mở asset, tìm Speaker hoặc tạo patch phụ thuộc vào cấu
 | `Ctrl+Z` / `Ctrl+Y` | Hoàn tác / Làm lại |
 | `F2` / `Enter` / `Shift+Enter` | Sửa ô / Xác nhận / Xuống dòng |
 
+## Tùy chọn
+
+- **Options → Cỡ chữ bảng** cho phép chọn cỡ chữ từ 8 đến 20 pt cho bảng và ô sửa trực tiếp.
+- **Options → Thư mục trích xuất** đặt nơi hộp chọn thư mục mở ra khi trích xuất từ **Quét Text** hoặc **Tìm Text**. Bạn vẫn có thể đổi nơi lưu mỗi lần.
+- **Options → Giao diện** có chế độ sáng, tối và năm màu gradient đồng bộ với thanh tiêu đề. **Options → Ngôn ngữ** có tiếng Việt, Anh, Pháp, Đức, Nhật và Hàn. Các cột hiển thị được chỉnh trong **View**.
+
 ## Cập nhật và hỗ trợ
 
 Tool tự kiểm tra bản mới trên GitHub khi mở. Bạn cũng có thể vào **Help → Kiểm tra cập nhật…**. Khi bấm **Tải bản mới**, bản EXE hiển thị tiến trình, xác minh tệp tải về, thay EXE và mở lại tool. [Lịch sử phát hành](https://github.com/LM-TheRedTeam/UE5localizationsTool/releases)
 
 Mục **Help → Hướng dẫn sử dụng** có các bước quét và trích LocRes, dịch bằng TXT/Excel, nhập cả thư mục, tạo SpeakerMap và đóng gói IoStore. Để báo lỗi, bấm **Báo lỗi** cạnh tên **LM** trên thanh trạng thái. Khi nhắn tin, ghi kèm phiên bản tool, tên game, loại tệp và nội dung lỗi để dễ kiểm tra. [Liên hệ LM trên Discord](https://discord.com/users/549126607202418708)
+
+## English
+
+**UE5localizationsTool** is a Windows localization editor for Unreal Engine 4 and 5 games, developed by LM.
+
+### Download and run
+
+Download `UE5localizationsTool.exe` under **Assets** and open it on Windows 10 or 11 x64. [Download the latest release](https://github.com/LM-TheRedTeam/UE5localizationsTool/releases/latest)
+
+### What it supports
+
+| Feature | Support |
+| --- | --- |
+| LocRes | Open and save `.locres` v0–v3 while preserving namespaces, keys, hashes and text order. |
+| Editing | The grid shows **Key**, **Speaker**, **Text** and **Hash**. Drag and drop files, edit in place, find and replace text, and undo or redo changes. |
+| Translation files | Export and import No names TXT, With names TXT and Excel. Process a single file or a supported folder tree. |
+| Game archives | **File → Scan Text** locates localization files in PAK and IoStore archives. Extract a selected LocRes and open it in the editor. |
+| Content search | **Tools → Find Text** searches supported text resources, including XML, JSON and subtitles. Results identify the archive and internal file. Extract a selected file with its original folder path. |
+| Other assets | Edit supported Unreal assets, *Avowed* OEIText and the *S.T.A.L.K.E.R. 2* LocalizationDB pair. **Method 2** is available for some older `.uasset` and `.umap` files. |
+| SpeakerMap | Generate or import speaker mappings for LocRes. Check any names marked **(Recheck)**. |
+| Texture and IoStore | Replace supported textures with PNGs and package supported asset changes into an IoStore patch ZIP. |
+
+### Quick start
+
+1. Drop a localization file into the window or press **Ctrl+O**. If you only have the game files, select **File → Scan Text**, choose the game or Paks folder, then select a LocRes and click **Extract LocRes**. Enter the matching AES key if prompted.
+2. Double-click a **Text** cell to edit it. Press **Enter** to confirm, **Shift+Enter** for a new line, or **Esc** to cancel. To translate outside the app, use **Tools → Export Text**.
+3. Open the same source file, then press **Ctrl+I** to import your translation. Review the changes and press **Ctrl+S** to save. LocRes output defaults to a name such as `Game_New.locres`. If you overwrite the open LocRes, the app retains the first `.bak` copy.
+4. For a whole folder tree, use **Tools → Export Text from Folder** and **Import Text into Folder**. Keep the `[FILE]` markers in TXT. After you confirm the import, the translated folder takes the original name and the original is retained with a `_Backup` suffix.
+
+For **No names TXT**, preserve line order, line count and blank lines. For **With names TXT** exported from LocRes, keep each key and edit only what follows the first `=`. In **Excel**, fill the **Translation** column and leave the other sheets intact. Empty translation cells keep the original text. Preserve placeholders and formatting markers such as `<lf>`, `<cf>` and tooltip tags.
+
+### Options and support
+
+- **Options → Table font size** changes the grid and inline editor from 8 to 20 pt.
+- **Options → Extraction folder** sets the starting location for extraction from **Scan Text** or **Find Text**. You can choose a different location each time.
+- **Options → Appearance / Language** lets you switch between light, dark and five gradient themes or choose one of six UI languages. **View** controls which columns are visible.
+- **Help** provides the user guide and a manual update check. The app also checks GitHub Releases at startup and offers to download and install newer versions.
+
+Asset, speaker and patch support depends on the game build and resource format. To report a problem, click **Report an Issue** beside **LM** and include the app version, game, file type and error message. [Contact LM on Discord](https://discord.com/users/549126607202418708)
+
