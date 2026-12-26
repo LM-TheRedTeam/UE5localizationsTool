@@ -10,7 +10,13 @@ UE5localizationsTool giúp bạn tìm vị trí tài nguyên bản địa hóa, 
 
 ## Tải và chạy
 
-Tải `UE5localizationsTool.exe` trong mục **Assets** rồi mở trực tiếp trên Windows 10 hoặc 11 x64. Bản phát hành hiện tại là **3.10.4**. [Tải bản mới nhất](https://github.com/LM-TheRedTeam/UE5localizationsTool/releases/latest)
+Tải `UE5localizationsTool.exe` trong mục **Assets** rồi mở trực tiếp trên Windows 10 hoặc 11 x64. Bản phát hành hiện tại là **3.10.7**. [Tải bản mới nhất](https://github.com/LM-TheRedTeam/UE5localizationsTool/releases/latest)
+
+### Mới trong 3.10.7
+
+- Khi mở LocRes, hộp tiến độ hiện số dòng đã đọc và phần trăm nếu định dạng có tổng số dòng. Với LocRes v0/v1 có nhiều Namespace, hộp hiện số dòng đã đọc trong lúc mở. **100%** xuất hiện khi bảng sẵn sàng.
+- Cuộn LocRes lớn mượt hơn và menu con mở nhanh hơn khi rê chuột.
+- Đã kiểm tra trên Windows với LocRes mẫu 300.000 dòng. Xem chi tiết trong ghi chú phát hành.
 
 ## Tính năng
 
@@ -115,6 +121,12 @@ Mục **Help → Hướng dẫn sử dụng** có các bước quét và trích 
 ### Download and run
 
 Download `UE5localizationsTool.exe` under **Assets** and open it on Windows 10 or 11 x64. [Download the latest release](https://github.com/LM-TheRedTeam/UE5localizationsTool/releases/latest)
+
+### New in 3.10.7
+
+- When opening a LocRes file, the progress dialog shows the number of rows read and a percentage when the format provides the total. For LocRes v0/v1 with multiple namespaces, it reports the running row count. **100%** appears when the editor is ready.
+- Large LocRes files scroll more smoothly, and submenus open sooner on hover.
+- Tested on Windows with a 300,000-row LocRes fixture. See the release notes for details.
 
 ### What it supports
 
