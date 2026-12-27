@@ -10,9 +10,13 @@ UE5localizationsTool giúp bạn tìm vị trí tài nguyên bản địa hóa, 
 
 ## Tải và chạy
 
-Tải `UE5localizationsTool.exe` trong mục **Assets** rồi mở trực tiếp trên Windows 10 hoặc 11 x64. Bản phát hành hiện tại là **3.10.7**. [Tải bản mới nhất](https://github.com/LM-TheRedTeam/UE5localizationsTool/releases/latest)
+Tải `UE5localizationsTool.exe` trong mục **Assets** rồi mở trực tiếp trên Windows 10 hoặc 11 x64. Bản phát hành hiện tại là **3.11.0**. [Tải bản mới nhất](https://github.com/LM-TheRedTeam/UE5localizationsTool/releases/latest)
 
-### Mới trong 3.10.7
+### Mới trong 3.11.0
+
+- Thêm **Tools → Đồng bộ Update…** để ghép bản dịch cũ vào LocRes mới và rà soát phần thay đổi bằng Excel.
+
+### Có từ 3.10.7
 
 - Khi mở LocRes, hộp tiến độ hiện số dòng đã đọc và phần trăm nếu định dạng có tổng số dòng. Với LocRes v0/v1 có nhiều Namespace, hộp hiện số dòng đã đọc trong lúc mở. **100%** xuất hiện khi bảng sẵn sàng.
 - Cuộn LocRes lớn mượt hơn và menu con mở nhanh hơn khi rê chuột.
@@ -53,6 +57,14 @@ Trong TXT và Excel do tool xuất, `<lf>` biểu thị LF và `<cf>` biểu th�
 ### Dịch cả thư mục
 
 Chọn **Tools → Xuất Text từ thư mục…** rồi chọn thư mục nguồn và xuất `TextAll.txt` hoặc `TextAll.xlsx`. Khi dịch xong, dùng **Tools → Nhập Text vào thư mục…** và chọn lại thư mục gốc. Sau khi xác nhận, bản dịch dùng tên thư mục ban đầu, còn thư mục gốc được giữ dưới hậu tố `_Backup`. Giữ các marker `[FILE]` khi dịch TXT.
+
+### Đồng bộ bản dịch khi game cập nhật
+
+1. Mở **LocRes của bản game mới**. Trong **Tools**, chọn **Đồng bộ Update… → Chọn bản dịch cũ…**. Chọn LocRes đã dịch, TXT With names dạng `Key=Text` hoặc Excel có cột Key. Với Excel do tool xuất, điền **Bản dịch**. Với Excel đơn giản, dùng cột **Text**, **Bản dịch** hoặc **Translation**.
+2. Chọn thư mục lưu. Tool tạo thư mục `_Sync` chứa `_Synced.locres` và `Update_Review.xlsx`. Excel liệt kê Key mới, Key trùng, câu gốc thay đổi hoặc lệch thẻ và biến. Các dòng cần rà vẫn giữ văn bản của bản mới.
+3. Điền các dòng cần sửa vào cột màu vàng **Bản sửa**. Giữ thẻ và biến như cột **Text mới**. Để trống những dòng chưa xử lý. Mở `_Synced.locres`, chọn **Đồng bộ Update… → Nhập Excel đã sửa…**, rồi bấm **Ctrl+S** khi muốn lưu. Bạn cũng có thể nhập khi đang mở LocRes bản mới nếu giữ Excel cạnh `_Synced.locres`.
+
+Tool dùng **Namespace + Key** khi nguồn có Namespace. TXT With names chỉ ghép những Key duy nhất ở cả hai bản. TXT chỉ có bản dịch nên đối chiếu được thẻ và biến. Để phát hiện câu gốc đổi chữ và giữ nguyên thẻ, hãy dùng LocRes đã dịch có Hash gốc hoặc Excel có cột văn bản nguồn cũ.
 
 ### Quét game và trích xuất LocRes
 
@@ -122,7 +134,11 @@ Mục **Help → Hướng dẫn sử dụng** có các bước quét và trích 
 
 Download `UE5localizationsTool.exe` under **Assets** and open it on Windows 10 or 11 x64. [Download the latest release](https://github.com/LM-TheRedTeam/UE5localizationsTool/releases/latest)
 
-### New in 3.10.7
+### New in 3.11.0
+
+- **Tools → Sync Game Update…** carries over previous translations to an updated LocRes and exports an Excel review workbook.
+
+### Added in 3.10.7
 
 - When opening a LocRes file, the progress dialog shows the number of rows read and a percentage when the format provides the total. For LocRes v0/v1 with multiple namespaces, it reports the running row count. **100%** appears when the editor is ready.
 - Large LocRes files scroll more smoothly, and submenus open sooner on hover.
@@ -149,6 +165,14 @@ Download `UE5localizationsTool.exe` under **Assets** and open it on Windows 10 o
 4. For a whole folder tree, use **Tools → Export Text from Folder** and **Import Text into Folder**. Keep the `[FILE]` markers in TXT. After you confirm the import, the translated folder takes the original name and the original is retained with a `_Backup` suffix.
 
 For **No names TXT**, preserve line order, line count and blank lines. For **With names TXT** exported from LocRes, keep each key and edit only what follows the first `=`. In **Excel**, fill the **Translation** column and leave the other sheets intact. Empty translation cells keep the original text. Preserve placeholders and formatting markers such as `<lf>`, `<cf>` and tooltip tags.
+
+### Sync translations after a game update
+
+1. Open the **new game's LocRes**. In **Tools**, select **Sync Game Update… → Choose previous translation…**. Choose a translated LocRes, a With names TXT in `Key=Text` format, or Excel with a Key column. In a workbook exported by the tool, use **Bản dịch** (Translation). In a simple workbook, use **Text**, **Bản dịch**, or **Translation**.
+2. Choose an output folder. The tool creates a `_Sync` folder with `_Synced.locres` and `Update_Review.xlsx`. The workbook lists new or duplicate keys, source-text changes, and tag or placeholder mismatches. Rows awaiting review keep the new source text.
+3. Enter corrections in the yellow **Bản sửa** (Revised translation) column. Preserve tags and placeholders from **Text mới** (New text). Leave rows you have yet to review blank. Open `_Synced.locres`, choose **Sync Game Update… → Import reviewed Excel…**, then press **Ctrl+S** to save. To import against the new source LocRes instead, keep the workbook beside `_Synced.locres`.
+
+The tool matches by **Namespace + Key** when namespace data exists. With names TXT carries over only keys that occur once in both versions. TXT can flag tag and placeholder differences. Detect wording changes with a translated LocRes that retains source hashes or an Excel workbook that includes the previous source text.
 
 ### Options and support
 
